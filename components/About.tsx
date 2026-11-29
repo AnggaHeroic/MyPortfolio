@@ -1,0 +1,58 @@
+import Image from "next/image";
+import SkillCard from "@/components/SkillCard";
+import { about, profile, skills } from "@/data/portfolio";
+
+export default function About() {
+  return (
+    <section id="about" className="bg-surface pb-14 pt-8 md:pb-20">
+      <div className="mx-auto max-w-[1200px] px-8">
+        <h2 className="section-label">About</h2>
+
+        <div className="mt-10 flex flex-wrap items-start gap-x-14 gap-y-12">
+          <figure className="max-w-[400px] flex-[1_1_280px]">
+            <div className="relative aspect-[5/6] overflow-hidden rounded-xs bg-ph-photo">
+              {profile.photo ? (
+                <Image
+                  src={profile.photo.src}
+                  alt={profile.photo.alt}
+                  fill
+                  sizes="(min-width: 768px) 400px, 100vw"
+                  className="object-cover object-center"
+                />
+              ) : (
+                <div className="absolute inset-0 grid place-items-center text-sm font-semibold text-ph-text">
+                  Your portrait photo
+                </div>
+              )}
+            </div>
+            <figcaption className="mt-4">
+              <p className="font-heading text-lg font-extrabold text-ink">{profile.fullName}</p>
+              <p className="text-sm text-body">{profile.role}</p>
+            </figcaption>
+          </figure>
+
+          <div className="flex flex-[1_1_440px] flex-col gap-5">
+            <p className="font-heading text-[clamp(34px,4.4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-ink">
+              {about.headline.main}
+              <span className="block text-muted">{about.headline.muted}</span>
+            </p>
+            <p className="font-heading text-[22px] font-semibold leading-[1.5] text-ink">
+              {about.lead}
+            </p>
+            {about.paragraphs.map((text) => (
+              <p key={text} className="leading-[1.75] text-body">
+                {text}
+              </p>
+            ))}
+          </div>
+
+          <div className="grid basis-full gap-6 md:grid-cols-3">
+            {skills.map((group) => (
+              <SkillCard key={group.title} group={group} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
