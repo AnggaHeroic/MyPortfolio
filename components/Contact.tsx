@@ -30,7 +30,7 @@ export default function Contact() {
           </p>
           <a
             href={`mailto:${email}`}
-            className="flex-none rounded-[2px] bg-white px-6 text-center text-base font-semibold leading-[48px] text-[#161B22] underline-offset-[5px] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="flex-[0_1_280px] rounded-[2px] bg-white text-center text-[18px] font-semibold leading-[72px] text-[#161B22] underline-offset-[5px] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Get in Touch
           </a>
