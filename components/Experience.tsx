@@ -20,7 +20,7 @@ function Block({
     >
       <div className="mx-auto max-w-[1200px] px-8">
         <h2 className="section-label">{title}</h2>
-        <ul className="mt-6 border-t border-line">
+        <ul className="mt-10 border-t border-line">
           {entries.map((entry, i) => (
             <li
               key={i}
