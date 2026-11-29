@@ -58,9 +58,15 @@ export const navLinks: NavLink[] = [
 
 // ---------- Hero ----------
 export const hero = {
-  title: "I design and build clean, reliable websites.",
+  // Judul Hero dipecah tiga baris: "muted" abu-abu, "main" putih, "highlight" putih berlatar kotak.
+  // Dibaca berurutan jadi satu kalimat: "Designing and developing for the web."
+  title: {
+    muted: "Always learning, designing,",
+    main: "and building projects",
+    highlight: "for the web.",
+  },
   // TODO: sesuaikan kalimatnya.
-  intro: `Hi, I'm ${profile.navName}, a web developer based in Bali. I turn ideas into simple, fast websites that are easy to use.`,
+  intro: `Hi, I'm ${profile.navName}, a student and web developer from Bali. Here you'll find the projects I've worked on and the tools I use.`,
 };
 
 // ---------- Work ----------
@@ -126,7 +132,7 @@ export const workExperience: TimelineEntry[] = [
     period: "Dec 2022 - Apr 2023",
     title: "IT Support Intern",
     organization: "Giga Bali Komputer",
-    description: "[Your main responsibility and one concrete result.]",
+    description: "Executed on-site troubleshooting, data backups, and hardware installations for local businesses and restaurants, resolving technical issues promptly to prevent service disruptions.",
   },
 ];
 
@@ -141,8 +147,10 @@ export const education: TimelineEntry[] = [
 
 // ---------- Contact ----------
 export const contact = {
-  title: "Let's work together.",
-  text: "Have a project or opportunity in mind? I'd be glad to hear about it.",
+  title: "Have a project in mind?",
+  // Dua baris: pisahkan dengan \n.
+  text: "Tell me what you're working on.\nI'd be glad to hear about it.",
+  button: "Get in Touch",
 };
 
 // TODO: ganti "your-username" dengan akun Anda yang sebenarnya.
