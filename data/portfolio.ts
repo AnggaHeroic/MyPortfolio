@@ -64,6 +64,8 @@ export const hero = {
     muted: "Always learning, designing,",
     main: "and building projects",
     highlight: "for the web.",
+    // Frasa yang diketik bergantian di kotak baris ketiga (diputar dua kali), lalu berhenti di "highlight".
+    rotating: ["for the web.", "for people.", "step by step."],
   },
   // TODO: sesuaikan kalimatnya.
   intro: `Hi, I'm ${profile.navName}, a student and web developer from Bali. Here you'll find the projects I've worked on and the tools I use.`,
