@@ -6,7 +6,7 @@ export default function Footer() {
     // min-h: tinggi layar dikurangi navbar dikurangi tinggi Contact (sekitar 444px). Saat menu
     // Contact diklik, halaman bisa di-scroll sampai Contact tepat di bawah navbar dan sisa
     // Education tidak terlihat. Teks tetap di atas karena kelebihan tinggi jatuh ke bawah.
-    <footer className="on-dark min-h-[calc(100svh-var(--nav-h)-444px)] border-t border-on-dark-line bg-accent text-sm text-on-dark-muted">
+    <footer className="on-dark min-h-[calc(100svh-var(--nav-h)-444px)] border-t border-footer-line bg-footer-bg text-sm text-footer-fg">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-8 pb-24 pt-6">
         <p>
           &copy; {footer.year} {profile.fullName}. All rights reserved.
@@ -19,7 +19,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="inline-flex size-11 items-center justify-center hover:text-white"
+                className="inline-flex size-11 items-center justify-center transition-transform duration-200 hover:-translate-y-0.5 hover:text-contact-fg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <SocialIcon label={social.label} />
               </a>

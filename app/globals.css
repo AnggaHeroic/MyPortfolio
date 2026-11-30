@@ -1,50 +1,266 @@
 @import "tailwindcss";
 
-/* ---------- Token warna (sesuai guide/instructionfrontend.md) ---------- */
+/* ---------- Token warna ----------
+   Semua warna ada di sini. Komponen hanya memakai nama token (bg-bg, text-fg, dst).
+   Mode gelap = atribut data-theme="dark" di <html> (dipasang ThemeToggle). */
 :root {
-  --accent: #161b22; /* latar navbar, hero, contact, footer; garis judul; tautan */
-  --ink: #161b22; /* teks utama */
-  --body: #4a525c; /* paragraf */
-  --muted: #5c646e; /* nomor proyek, tanggal */
-  --chip-text: #3a414a; /* teks label teknologi */
-  --surface: #f2f3f4; /* latar About dan label teknologi */
-  --line: #d9dce0; /* garis pemisah */
-  --ph-project: #eef0f2; /* kotak gambar proyek kosong */
-  --ph-photo: #dcdfe3; /* kotak foto kosong */
-  --ph-text: #3f4859; /* teks di kotak kosong */
-  --on-dark-muted: #b4bcc6; /* teks redup di latar gelap */
-  --on-dark-line: rgba(255, 255, 255, 0.14); /* garis di latar gelap */
-  --on-dark-border: #7d8793; /* garis tepi tombol di latar gelap */
-  --nav-h: 109px; /* tinggi navbar di HP (dua baris), sudah diukur */  color-scheme: light;
+  color-scheme: light;
+  --bg: #ffffff; /* latar utama */
+  --bg-alt: #f4f4f4; /* latar selang-seling (About) */
+  --fg: #000000; /* teks utama */
+  --body: #333333; /* paragraf */
+  --muted: #5e5e5e; /* teks redup */
+  --line: #d4d4d4; /* garis pemisah */
+  --placeholder: #ebebeb; /* kotak gambar/foto kosong */
+  --nav-line: rgba(0, 0, 0, 0.14); /* garis bawah navbar dan hero */
+  --grid-line: rgba(0, 0, 0, 0.16); /* kisi di hero */
+
+  --contact-bg: #000000;
+  --contact-fg: #ffffff;
+  --contact-body: #bdbdbd;
+  --contact-line: rgba(255, 255, 255, 0.24);
+  --contact-stripe: rgba(255, 255, 255, 0.16);
+  --contact-btn-bg: #ffffff;
+  --contact-btn-fg: #000000;
+
+  --footer-bg: #000000;
+  --footer-fg: #bdbdbd;
+  --footer-line: rgba(255, 255, 255, 0.14);
+  --on-fg: #ffffff; /* teks di atas permukaan berwarna --fg (tombol, kotak judul Hero) */
+
+  --nav-h: 109px; /* tinggi navbar di HP (dua baris), sudah diukur */
 }
 
 @media (min-width: 768px) {
   :root {
-    --nav-h: 77px; /* tinggi navbar di layar lebar (satu baris), sudah diukur */  }
+    --nav-h: 77px; /* tinggi navbar di layar lebar (satu baris), sudah diukur */
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-alt: #0c0c0c;
+  --fg: #ffffff;
+  --body: #bdbdbd;
+  --muted: #969696;
+  --line: #2b2b2b;
+  --placeholder: #151515;
+  --nav-line: rgba(255, 255, 255, 0.14);
+  --grid-line: rgba(255, 255, 255, 0.16);
+
+  --contact-bg: #0c0c0c;
+  --contact-btn-fg: #0c0c0c;
+  --on-fg: #000000;
+}
+
+/* Ganti tema dengan transisi warna halus. Setiap variabel warna didaftarkan lewat @property
+   (bertipe warna) supaya bisa dianimasikan. Transisi dipasang hanya di <html>; elemen lain ikut
+   karena memakai variabel yang sama, jadi tidak ada yang tertinggal. Kelas "theme-ready" baru
+   dipasang saat tombol tema diklik pertama kali, sehingga tidak ada animasi saat halaman dimuat. */
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --bg-alt {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f4f4;
+}
+@property --fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000000;
+}
+@property --body {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #333333;
+}
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5e5e5e;
+}
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d4d4d4;
+}
+@property --placeholder {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ebebeb;
+}
+@property --nav-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(0, 0, 0, 0.14);
+}
+@property --grid-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(0, 0, 0, 0.16);
+}
+@property --contact-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000000;
+}
+@property --contact-fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --contact-body {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #bdbdbd;
+}
+@property --contact-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.24);
+}
+@property --contact-stripe {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.16);
+}
+@property --contact-btn-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --contact-btn-fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000000;
+}
+@property --footer-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000000;
+}
+@property --footer-fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #bdbdbd;
+}
+@property --on-fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --footer-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.14);
+}
+
+html.theme-ready {
+  transition:
+    --bg 400ms ease-in-out,
+    --bg-alt 400ms ease-in-out,
+    --fg 400ms ease-in-out,
+    --body 400ms ease-in-out,
+    --muted 400ms ease-in-out,
+    --line 400ms ease-in-out,
+    --placeholder 400ms ease-in-out,
+    --nav-line 400ms ease-in-out,
+    --grid-line 400ms ease-in-out,
+    --contact-bg 400ms ease-in-out,
+    --contact-fg 400ms ease-in-out,
+    --contact-body 400ms ease-in-out,
+    --contact-line 400ms ease-in-out,
+    --contact-stripe 400ms ease-in-out,
+    --contact-btn-bg 400ms ease-in-out,
+    --contact-btn-fg 400ms ease-in-out,
+    --footer-bg 400ms ease-in-out,
+    --footer-fg 400ms ease-in-out,
+    --footer-line 400ms ease-in-out,
+    /* Teks di atas permukaan --fg berganti singkat tepat di titik tengah transisi latar (120ms-280ms).
+       Latar dan teks bergerak berlawanan, jadi pasti ada satu momen keduanya sewarna; dibuat sesingkat
+       mungkin supaya tidak terlihat hilang. */
+    --on-fg 160ms ease-in-out 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-ready {
+    transition: none;
+  }
+}
+
+/* Ikon tombol tema: dua ikon ditumpuk. Ikon keluar berputar 90deg, mengecil, dan memudar; ikon
+   masuk datang dari -90deg. Hanya transform dan opacity yang beranimasi. */
+.theme-icon {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  transition:
+    transform 400ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 400ms ease;
+}
+.theme-icon[data-state="out"] {
+  transform: rotate(90deg) scale(0.5);
+  opacity: 0;
+}
+.theme-icon[data-state="in"] {
+  transform: none;
+  opacity: 1;
+}
+html.theme-ready .theme-icon[data-state="in"] {
+  animation:
+    theme-icon-turn 400ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    theme-icon-fade 400ms ease;
+}
+@keyframes theme-icon-turn {
+  from {
+    transform: rotate(-90deg) scale(0.5);
+  }
+}
+@keyframes theme-icon-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon {
+    transition: none;
+  }
+  html.theme-ready .theme-icon[data-state="in"] {
+    animation: none;
+  }
 }
 
 @theme inline {
-  --color-accent: var(--accent);
-  --color-ink: var(--ink);
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-fg: var(--fg);
   --color-body: var(--body);
   --color-muted: var(--muted);
-  --color-chip-text: var(--chip-text);
-  --color-surface: var(--surface);
   --color-line: var(--line);
-  --color-ph-project: var(--ph-project);
-  --color-ph-photo: var(--ph-photo);
-  --color-ph-text: var(--ph-text);
-  --color-on-dark-muted: var(--on-dark-muted);
-  --color-on-dark-line: var(--on-dark-line);
-  --color-on-dark-border: var(--on-dark-border);
+  --color-placeholder: var(--placeholder);
+  --color-nav-line: var(--nav-line);
+  --color-contact-bg: var(--contact-bg);
+  --color-contact-fg: var(--contact-fg);
+  --color-contact-body: var(--contact-body);
+  --color-contact-line: var(--contact-line);
+  --color-contact-btn-bg: var(--contact-btn-bg);
+  --color-contact-btn-fg: var(--contact-btn-fg);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-fg: var(--footer-fg);
+  --color-footer-line: var(--footer-line);
+  --color-on-fg: var(--on-fg);
   --font-sans: var(--font-montserrat);
   --font-heading: var(--font-montserrat);
 }
 
 /* ---------- Dasar ---------- */
 body {
-  background: #ffffff;
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--font-montserrat), system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.65;
@@ -64,28 +280,58 @@ a:hover {
 
 /* Fokus keyboard terlihat jelas: gelap di latar terang, putih di latar gelap. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--fg);
   outline-offset: 3px;
 }
 .on-dark :focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--contact-fg);
 }
 
 ::selection {
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--fg);
+  color: var(--bg);
 }
 
 /* ---------- Komponen kecil yang dipakai berulang ---------- */
 
-/* Judul section: label kecil huruf kapital berjarak, abu-abu (Work, About, Experience). */
+/* Judul section: label kecil huruf kapital berjarak (Work, About, Experience), diikuti garis tipis
+   yang berakhir di kotak kecil di ujung kanan. */
 .section-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.65;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--fg);
+}
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 8px;
+  background: linear-gradient(
+      color-mix(in srgb, var(--fg) 30%, transparent),
+      color-mix(in srgb, var(--fg) 30%, transparent)
+    )
+    left center no-repeat;
+  background-size: calc(100% - 12px) 1px;
+  transition: background-size 1200ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+/* Kotak kecil di ujung kanan. Dibuat sebagai elemen sendiri (bukan latar) supaya bisa membesar
+   dari titik tengahnya. */
+.section-label::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background: var(--fg);
+  transition: transform 500ms cubic-bezier(0.34, 1.4, 0.64, 1) 750ms;
 }
 
 /* Tombol: tinggi 48px, padding samping 24px, sudut 2px. */
@@ -97,26 +343,24 @@ a:hover {
   padding-inline: 24px;
   font-weight: 600;
   border-radius: 2px;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
 }
 .btn:hover {
   text-decoration: none;
 }
 .btn-light {
-  background: #ffffff;
-  color: var(--accent);
+  background: var(--fg);
+  color: var(--bg);
 }
 .btn-light:hover {
-  background: #e6e9ed;
+  opacity: 0.85;
 }
 .btn-outline {
-  border: 1px solid var(--on-dark-border);
-  color: #ffffff;
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  color: var(--fg);
 }
 .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--bg-alt);
 }
 
 /* Hero: grid tipis di latar yang memudar ke tepi (jelas di tengah, hilang di pinggir). */
@@ -131,8 +375,8 @@ a:hover {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
   background-position: center top;
   mask-image: radial-gradient(ellipse 70% 75% at 50% 50%, #000 20%, transparent 100%);
@@ -143,10 +387,51 @@ a:hover {
 .chip {
   font-size: 13px;
   font-weight: 500;
-  padding: 4px 12px;
-  background: var(--surface);
-  color: var(--chip-text);
+  padding: 3px 12px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--body);
   border-radius: 2px;
+}
+
+/* ---------- Muncul saat di-scroll ----------
+   RevealObserver.tsx memberi elemen [data-reveal] status hidden, lalu shown saat masuk layar.
+   Tanpa JavaScript atau dengan "kurangi gerak", status tidak pernah dipasang: semua langsung tampil. */
+[data-reveal-state] {
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms),
+    transform 600ms cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms);
+}
+[data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+/* Versi singkat (teks di bagian Contact): naik lebih pendek dan lebih cepat. */
+[data-reveal="short"][data-reveal-state] {
+  transition:
+    opacity 450ms cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms),
+    transform 450ms cubic-bezier(0.2, 0.7, 0.1, 1) var(--d, 0ms);
+}
+[data-reveal="short"][data-reveal-state="hidden"] {
+  transform: translateY(8px);
+}
+/* Judul section: yang bergerak hanya garisnya (digambar dari kiri ke kanan, kotak di ujung ikut
+   membesar). Tiap kali judul masuk layar, garis digambar ulang. */
+[data-reveal="line"][data-reveal-state] {
+  transition: none;
+}
+[data-reveal="line"][data-reveal-state="hidden"] {
+  opacity: 1;
+  transform: none;
+}
+[data-reveal="line"][data-reveal-state="hidden"]::after {
+  background-size: 0 1px;
+}
+/* Saat disembunyikan kotak langsung mengecil (tanpa jeda); saat muncul ia membesar dari tengah di
+   akhir gambar garis. */
+[data-reveal="line"][data-reveal-state="hidden"]::before {
+  transform: scale(0);
+  transition: none;
 }
 
 /* ---------- Gerak ---------- */
@@ -166,6 +451,15 @@ a:hover {
       opacity: 1;
       transform: none;
     }
+  }
+  /* Kursor ketik di hero: berkedip. */
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .typed-cursor {
+    animation: blink 0.9s steps(1) infinite;
   }
   .rise {
     animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both;
