@@ -4,13 +4,19 @@ import { about, profile, skills } from "@/data/portfolio";
 
 export default function About() {
   return (
-    <section id="about" className="bg-surface pb-14 pt-8 md:pb-20">
+    <section id="about" className="bg-bg-alt pb-14 pt-8 md:pb-20">
       <div className="mx-auto max-w-[1200px] px-8">
-        <h2 className="section-label">About</h2>
+        <h2
+          data-reveal="line"
+          suppressHydrationWarning
+          className="section-label"
+        >
+          About
+        </h2>
 
         <div className="mt-10 flex flex-wrap items-start gap-x-14 gap-y-12">
           <figure className="max-w-[400px] flex-[1_1_280px]">
-            <div className="relative aspect-[5/6] overflow-hidden rounded-xs bg-ph-photo">
+            <div className="relative aspect-[5/6] overflow-hidden rounded-xs bg-placeholder">
               {profile.photo ? (
                 <Image
                   src={profile.photo.src}
@@ -20,23 +26,25 @@ export default function About() {
                   className="object-cover object-center"
                 />
               ) : (
-                <div className="absolute inset-0 grid place-items-center text-sm font-semibold text-ph-text">
+                <div className="absolute inset-0 grid place-items-center text-sm font-semibold text-muted">
                   Your portrait photo
                 </div>
               )}
             </div>
             <figcaption className="mt-4">
-              <p className="font-heading text-lg font-extrabold text-ink">{profile.fullName}</p>
+              <p className="font-heading text-lg font-extrabold text-fg">
+                {profile.fullName}
+              </p>
               <p className="text-sm text-body">{profile.role}</p>
             </figcaption>
           </figure>
 
           <div className="flex flex-[1_1_440px] flex-col gap-5">
-            <p className="font-heading text-[clamp(34px,4.4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-ink">
+            <p className="font-heading text-[clamp(34px,4.4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-fg">
               {about.headline.main}
               <span className="block text-muted">{about.headline.muted}</span>
             </p>
-            <p className="font-heading text-[22px] font-semibold leading-[1.5] text-ink">
+            <p className="font-heading text-[22px] font-semibold leading-[1.5] text-fg">
               {about.lead}
             </p>
             {about.paragraphs.map((text) => (
@@ -47,8 +55,8 @@ export default function About() {
           </div>
 
           <div className="grid basis-full gap-6 md:grid-cols-3">
-            {skills.map((group) => (
-              <SkillCard key={group.title} group={group} />
+            {skills.map((group, i) => (
+              <SkillCard key={group.title} group={group} index={i} />
             ))}
           </div>
         </div>
