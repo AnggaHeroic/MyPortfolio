@@ -31,7 +31,7 @@ export const profile = {
   // TODO: ganti dengan nama lengkap Anda. Dipakai di hero, About, dan footer.
   fullName: "I Putu Angga Darma Prasetia",
   // TODO: ganti dengan email Anda. Dipakai tombol "Send an Email".
-  email: "you@example.com",
+  email: "anggadarma.personal@gmail.com",
   // Keterangan di bawah foto di bagian About.
   role: "Web Developer, based in Denpasar · Bali, Indonesia",
   // Foto di bagian About. Simpan filenya di public/images/.
@@ -128,7 +128,7 @@ export const workExperience: TimelineEntry[] = [
     period: "Sep 2026 - Jan 2027",
     title: "Web Developer Intern",
     organization: "PT. Baliyoni Saguna",
-    description: "[Your main responsibility and one concrete result.]",
+    description: "Responsible for developing company profile websites using Laravel, Tailwind CSS, and Alpine.js. Successfully delivered a full-featured website with a custom CMS, admin dashboard, and responsive design.",
   },
   {
     period: "Dec 2022 - Apr 2023",
@@ -157,9 +157,9 @@ export const contact = {
 
 // TODO: ganti "your-username" dengan akun Anda yang sebenarnya.
 export const socials: SocialLink[] = [
-  { label: "GitHub", href: "https://github.com/your-username" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/your-username" },
-  { label: "Instagram", href: "https://www.instagram.com/your-username" },
+  { label: "GitHub", href: "https://github.com/AnggaHeroic" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/anggadarma" },
+  { label: "Instagram", href: "https://www.instagram.com/said.angga.__?" },
 ];
 
 // ---------- Footer ----------
