@@ -15,7 +15,7 @@ export default function About() {
         </h2>
 
         <div className="mt-10 flex flex-wrap items-start gap-x-14 gap-y-12">
-          <figure className="max-w-[400px] flex-[1_1_280px]">
+          <figure className="order-2 max-w-[400px] flex-[1_1_280px] min-[840px]:order-1">
             <div className="relative aspect-[5/6] overflow-hidden rounded-xs bg-placeholder">
               {profile.photo ? (
                 <Image
@@ -39,8 +39,8 @@ export default function About() {
             </figcaption>
           </figure>
 
-          <div className="flex flex-[1_1_440px] flex-col gap-5">
-            <p className="font-heading text-[clamp(34px,4.4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-fg">
+          <div className="order-1 flex flex-[1_1_440px] flex-col gap-5 min-[840px]:order-2">
+            <p className="font-heading text-[clamp(26px,7vw,52px)] [overflow-wrap:anywhere] font-extrabold leading-[1.1] tracking-[-0.035em] text-fg">
               {about.headline.main}
               <span className="block text-muted">{about.headline.muted}</span>
             </p>
@@ -54,7 +54,7 @@ export default function About() {
             ))}
           </div>
 
-          <div className="grid basis-full gap-6 md:grid-cols-3">
+          <div className="order-3 grid basis-full gap-6 md:grid-cols-3">
             {skills.map((group, i) => (
               <SkillCard key={group.title} group={group} index={i} />
             ))}
