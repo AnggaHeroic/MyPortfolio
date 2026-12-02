@@ -16,20 +16,22 @@ export default function About() {
 
         <div className="mt-10 flex flex-wrap items-start gap-x-14 gap-y-12">
           <figure className="order-2 max-w-[400px] flex-[1_1_280px] min-[840px]:order-1">
-            <div className="relative aspect-[5/6] overflow-hidden rounded-xs bg-placeholder">
-              {profile.photo ? (
-                <Image
-                  src={profile.photo.src}
-                  alt={profile.photo.alt}
-                  fill
-                  sizes="(min-width: 768px) 400px, 100vw"
-                  className="object-cover object-center"
-                />
-              ) : (
-                <div className="absolute inset-0 grid place-items-center text-sm font-semibold text-muted">
-                  Your portrait photo
-                </div>
-              )}
+            <div className="corners relative">
+              <div className="relative aspect-[5/6] overflow-hidden rounded-xs bg-placeholder">
+                {profile.photo ? (
+                  <Image
+                    src={profile.photo.src}
+                    alt={profile.photo.alt}
+                    fill
+                    sizes="(min-width: 768px) 400px, 100vw"
+                    className="object-cover object-center"
+                  />
+                ) : (
+                  <div className="absolute inset-0 grid place-items-center text-sm font-semibold text-muted">
+                    Your portrait photo
+                  </div>
+                )}
+              </div>
             </div>
             <figcaption className="mt-4">
               <p className="font-heading text-lg font-extrabold text-fg">
@@ -54,10 +56,19 @@ export default function About() {
             ))}
           </div>
 
-          <div className="order-3 grid basis-full gap-6 md:grid-cols-3">
-            {skills.map((group, i) => (
-              <SkillCard key={group.title} group={group} index={i} />
-            ))}
+          <div className="order-3 mt-4 basis-full md:mt-8">
+            <h2
+              data-reveal="line"
+              suppressHydrationWarning
+              className="section-label"
+            >
+              Tech Stack
+            </h2>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {skills.map((group, i) => (
+                <SkillCard key={group.title} group={group} index={i} />
+              ))}
+            </div>
           </div>
         </div>
       </div>

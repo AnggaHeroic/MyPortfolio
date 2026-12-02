@@ -11,7 +11,7 @@ export default function Navbar() {
         aria-label="Main"
         className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-1 px-4 py-4 md:grid md:px-8 md:grid-cols-[1fr_auto_1fr] md:gap-0"
       >
-        <a href="#home" className="font-heading text-lg font-extrabold hover:no-underline!">
+        <a href="#home" className="font-heading text-lg font-extrabold">
           {profile.navName}
         </a>
         <NavLinks links={navLinks} />

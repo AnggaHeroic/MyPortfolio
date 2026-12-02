@@ -46,9 +46,9 @@ export default function Contact() {
             data-reveal="short"
             suppressHydrationWarning
             style={{ "--d": "200ms" } as CSSProperties}
-            className="flex-[0_1_280px] rounded-[2px] bg-contact-btn-bg text-center text-[18px] font-semibold leading-[72px] text-contact-btn-fg underline-offset-[5px] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-contact-fg"
+            className="flex-[0_1_280px] rounded-[2px] bg-contact-btn-bg text-center text-[18px] font-semibold leading-[72px] text-contact-btn-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-contact-fg"
           >
-            Get in Touch
+            <span className="hover-line">Get in Touch</span>
           </a>
         </div>
       </div>

@@ -12,7 +12,7 @@ export default function ProjectItem({ project, index }: { project: Project; inde
     <article
       data-reveal
       suppressHydrationWarning
-      className="group relative border border-line bg-bg after:pointer-events-none after:absolute after:-inset-px after:border after:border-fg after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-30 motion-reduce:after:transition-none"
+      className="corners corners-hover group relative border border-line bg-bg"
     >
       <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-6 border-b border-line px-5 py-2">
         <p className="text-sm font-semibold text-muted">
@@ -49,7 +49,7 @@ export default function ProjectItem({ project, index }: { project: Project; inde
       <div className="bg-bg-alt p-5">
         <div className="relative aspect-[2100/995] overflow-hidden rounded-sm bg-placeholder">
           {/* Saat kartu di-hover, isi gambar membesar sangat tipis. */}
-          <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+          <div className="shot absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
             {image ? (
               <Image
                 src={image}

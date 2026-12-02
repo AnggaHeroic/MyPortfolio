@@ -68,7 +68,7 @@ export const about = {
 export const skills: SkillGroup[] = [
   { title: "Frontend", items: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "Next.js"] },
   { title: "Backend", items: ["PHP", "Laravel", "MySQL", "Supabase"] },
-  { title: "Tools", items: ["Git", "GitHub", "Figma", "Vercel", "VS Code"] },
+  { title: "Tools", items: ["Git", "GitHub", "Figma", "Python", "Vercel", "VS Code"] },
 ];
 
 // ---------- Experience ----------

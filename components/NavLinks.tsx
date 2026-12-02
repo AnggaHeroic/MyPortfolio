@@ -51,9 +51,9 @@ export default function NavLinks({ links }: { links: NavLink[] }) {
           <a
             href={link.href}
             aria-current={active === link.href ? "location" : undefined}
-            className="relative inline-flex min-h-11 items-center after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 aria-[current=location]:after:scale-x-100 motion-reduce:after:transition-none"
+            className="inline-flex min-h-11 items-center"
           >
-            {link.label}
+            <span className="hover-line">{link.label}</span>
           </a>
         </li>
       ))}

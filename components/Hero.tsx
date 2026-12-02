@@ -52,10 +52,10 @@ export default function Hero() {
           style={{ "--i": 2 } as CSSProperties}
         >
           <a href="#work" className="btn btn-light">
-            View My Work
+            <span className="hover-line">View My Work</span>
           </a>
           <a href="#contact" className="btn btn-outline">
-            Let&apos;s Talk
+            <span className="hover-line">Let&apos;s Talk</span>
           </a>
         </div>
       </div>

@@ -272,10 +272,32 @@ body {
   scroll-margin-top: var(--nav-h);
 }
 
-/* Tautan: garis bawah saat disentuh kursor, berjarak 5px. */
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+/* Garis bawah beranimasi (digambar dari kiri). Pasang class "hover-line" pada <span> pembungkus
+   teks di dalam tautan: muncul saat tautan di-hover, difokus keyboard, atau sedang aktif. */
+.hover-line {
+  position: relative;
+}
+.hover-line::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease;
+}
+a:hover .hover-line::after,
+a:focus-visible .hover-line::after,
+a[aria-current="location"] .hover-line::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-line::after {
+    transition: none;
+  }
 }
 
 /* Fokus keyboard terlihat jelas: gelap di latar terang, putih di latar gelap. */
@@ -296,6 +318,53 @@ a:hover {
 
 /* Judul section: label kecil huruf kapital berjarak (Work, About, Experience), diikuti garis tipis
    yang berakhir di kotak kecil di ujung kanan. */
+/* Bingkai siku (benang merah dari hero): empat sudut digambar 8px di luar elemen.
+   Tambahkan "corners-hover" kalau siku hanya muncul saat di-hover atau difokus. */
+.corners::after {
+  --c: linear-gradient(var(--fg), var(--fg));
+  content: "";
+  position: absolute;
+  inset: -8px;
+  pointer-events: none;
+  background:
+    var(--c) top left / 18px 2px,
+    var(--c) top left / 2px 18px,
+    var(--c) top right / 18px 2px,
+    var(--c) top right / 2px 18px,
+    var(--c) bottom left / 18px 2px,
+    var(--c) bottom left / 2px 18px,
+    var(--c) bottom right / 18px 2px,
+    var(--c) bottom right / 2px 18px;
+  background-repeat: no-repeat;
+}
+.corners-hover::after {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.corners-hover:hover::after,
+.corners-hover:focus-within::after {
+  opacity: 1;
+}
+/* Screenshot proyek abu-abu, berwarna saat kartu di-hover. Hanya di perangkat ber-mouse. */
+@media (hover: hover) {
+  .shot {
+    filter: grayscale(1);
+    transition:
+      filter 600ms ease,
+      scale 700ms cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+  .group:hover .shot,
+  .group:focus-within .shot {
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .corners-hover::after,
+  .shot {
+    transition: none;
+  }
+}
+
 .section-label {
   position: relative;
   display: flex;
@@ -343,9 +412,6 @@ a:hover {
   padding-inline: 24px;
   font-weight: 600;
   border-radius: 2px;
-}
-.btn:hover {
-  text-decoration: none;
 }
 .btn-light {
   background: var(--fg);
