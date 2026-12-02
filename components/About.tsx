@@ -1,6 +1,6 @@
 import Image from "next/image";
 import SkillCard from "@/components/SkillCard";
-import { about, profile, skills } from "@/data/portfolio";
+import { about, profile, skills } from "@/data/site";
 
 export default function About() {
   return (

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { hero } from "@/data/portfolio";
+import { hero } from "@/data/site";
 import RotatingText from "./RotatingText";
 
 export default function Hero() {

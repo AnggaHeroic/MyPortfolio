@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import RevealObserver from "@/components/RevealObserver";
-import { siteMeta } from "@/data/portfolio";
+import { siteMeta } from "@/data/site";
 import "./globals.css";
 
 // Satu font untuk seluruh website: Montserrat. Hanya bobot yang dipakai yang dimuat.

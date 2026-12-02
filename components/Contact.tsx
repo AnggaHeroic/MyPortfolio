@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { profile } from "@/data/portfolio";
+import { profile } from "@/data/site";
 
 const stripes =
   "repeating-linear-gradient(135deg, var(--contact-stripe) 0, var(--contact-stripe) 1px, transparent 1px, transparent 14px)";

@@ -1,8 +1,5 @@
-import {
-  education,
-  workExperience,
-  type TimelineEntry,
-} from "@/data/portfolio";
+import { education, workExperience } from "@/data/site";
+import type { TimelineEntry } from "@/data/types";
 
 // Satu blok: label kecil sebagai judul, lalu kartu berisi daftar entri dengan garis pemisah.
 // Dipakai untuk Experience dan Education supaya keduanya memiliki tampilan dan jarak yang sama persis.

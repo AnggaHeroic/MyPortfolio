@@ -1,4 +1,4 @@
-import { footer, profile, socials } from "@/data/portfolio";
+import { footer, profile, socials } from "@/data/site";
 import SocialIcon from "./SocialIcon";
 
 export default function Footer() {
@@ -7,11 +7,12 @@ export default function Footer() {
     // Contact diklik, halaman bisa di-scroll sampai Contact tepat di bawah navbar dan sisa
     // Education tidak terlihat. Teks tetap di atas karena kelebihan tinggi jatuh ke bawah.
     <footer className="on-dark min-h-[calc(100svh-var(--nav-h)-444px)] border-t border-footer-line bg-footer-bg text-sm text-footer-fg">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-8 pb-24 pt-6">
+      <div className="mx-auto flex max-w-[1200px] flex-col-reverse items-center gap-y-3 px-8 pb-24 pt-6 text-center md:flex-row md:flex-wrap md:justify-between md:gap-x-6 md:gap-y-1 md:text-left">
         <p>
-          &copy; {footer.year} {profile.fullName}. All rights reserved.
+          &copy; {footer.year} {profile.fullName}.{" "}
+          <span className="block md:inline">All rights reserved.</span>
         </p>
-        <ul className="flex items-center gap-x-1">
+        <ul className="flex items-center gap-x-4 md:gap-x-1">
           {socials.map((social) => (
             <li key={social.label}>
               <a

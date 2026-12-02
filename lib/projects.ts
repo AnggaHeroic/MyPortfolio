@@ -1,12 +1,12 @@
-// SEMENTARA TIDAK DIPAKAI. Website saat ini membaca proyek dari data/portfolio.ts.
+// SEMENTARA TIDAK DIPAKAI. Website saat ini membaca proyek dari folder data/.
 // File ini disiapkan untuk nanti, saat CMS dan database Supabase sudah jadi.
 //
 // Cara mengaktifkan kembali:
 //  1. Di components/Work.tsx, panggil getProjects() (bungkus dengan <Suspense> dan
 //     await connection() dari "next/server", karena data diambil saat halaman dibuka).
-//  2. Gunakan hasilnya sebagai pengganti `projects` dari data/portfolio.ts.
+//  2. Gunakan hasilnya sebagai pengganti `projects` dari folder data/.
 import { supabase } from "@/lib/supabase";
-import type { Project } from "@/data/portfolio";
+import type { Project } from "@/data/types";
 
 // Satu baris dari tabel "projects". Hanya id, title, dan description yang wajib.
 // Kolom lain bersifat opsional: kalau belum Anda tambahkan di Supabase, bagian itu disembunyikan.
@@ -29,7 +29,7 @@ function toTech(value: ProjectRow["tech_stack"]): string[] {
     .filter(Boolean);
 }
 
-// Membaca proyek dari Supabase dan mengubahnya ke tipe Project milik data/portfolio.ts,
+// Membaca proyek dari Supabase dan mengubahnya ke tipe Project milik folder data/,
 // supaya komponen tidak perlu tahu data berasal dari mana.
 export async function getProjects(): Promise<{ projects: Project[]; failed: boolean }> {
   const { data, error } = await supabase.from("projects").select("*").order("id");

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { NavLink } from "@/data/portfolio";
+import type { NavLink } from "@/data/types";
 
 // Menu navbar. Menu section yang sedang terlihat diberi garis bawah yang memanjang dari kiri.
 // Section ditentukan dari posisi scroll: yang terakhir melewati 35% tinggi layar; di dasar

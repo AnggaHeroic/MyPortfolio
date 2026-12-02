@@ -1,28 +1,7 @@
 // =====================================================================
-// SEMUA ISI WEBSITE ADA DI SINI, termasuk daftar proyek.
-// Komponen hanya menampilkan data ini. Untuk mengubah teks, ubah di file ini saja.
+// Isi website selain proyek. Daftar proyek ada di projects.ts, tipe data di types.ts.
 // =====================================================================
-
-// ---------- Tipe data ----------
-export type NavLink = { label: string; href: string };
-export type SocialLink = { label: string; href: string };
-export type SkillGroup = { title: string; items: string[] };
-
-export type Project = {
-  category?: string; // misalnya "Frontend"
-  title: string;
-  description: string;
-  tech: string[]; // misalnya ["Next.js", "Supabase"]
-  url?: string; // tautan "View project"
-  image?: string; // file di folder public, misalnya "/images/project-one.png"
-};
-
-export type TimelineEntry = {
-  period: string;
-  title: string;
-  organization: string;
-  description: string;
-};
+import type { NavLink, SkillGroup, SocialLink, TimelineEntry } from "./types";
 
 // ---------- Profil ----------
 export const profile = {
@@ -34,10 +13,10 @@ export const profile = {
   email: "anggadarma.personal@gmail.com",
   // Keterangan di bawah foto di bagian About.
   role: "Web Developer, based in Denpasar · Bali, Indonesia",
-  // Foto di bagian About. Simpan filenya di public/images/.
+  // Foto di bagian About. Simpan filenya di public/images/profile/.
   // Hapus bagian "photo" ini kalau ingin menampilkan kotak placeholder.
   photo: {
-    src: "/images/myphotos.png",
+    src: "/images/profile/myphoto.webp",
     alt: "Black and white portrait looking to the side while leaning on a wooden railing",
   },
 };
@@ -71,35 +50,6 @@ export const hero = {
   intro: `Hi, I'm ${profile.navName}, a student and web developer from Bali. Here you'll find the projects I've worked on and the tools I use.`,
 };
 
-// ---------- Work ----------
-// TODO: ganti dengan proyek Anda yang sebenarnya. Satu objek = satu proyek.
-// Kolom yang boleh dikosongkan atau dihapus: category, url, image.
-//   url   -> kalau diisi, tombol "View project" muncul
-//   image -> file di public/images/, misalnya "/images/proyek-satu.png"
-//
-// Sementara ini proyek ditulis manual di sini. Nanti, saat CMS dan Supabase siap,
-// daftar ini diganti dengan hasil getProjects() dari lib/projects.ts (sudah disiapkan).
-export const projects: Project[] = [
-  {
-    category: "Frontend",
-    title: "[Project One Title]",
-    description: "[Describe the website, the problem it solves, and your role in building it.]",
-    tech: ["Laravel", "Tailwind CSS", "MySQL"],
-  },
-  {
-    category: "Full Stack",
-    title: "[Project Two Title]",
-    description: "[Describe the website, the problem it solves, and your role in building it.]",
-    tech: ["Next.js", "Supabase", "Vercel"],
-  },
-  {
-    category: "Backend",
-    title: "[Project Three Title]",
-    description: "[Describe the website, the problem it solves, and your role in building it.]",
-    tech: ["PHP", "Laravel", "JavaScript"],
-  },
-];
-
 // ---------- About ----------
 // TODO: ganti semua kalimat di bagian ini dengan kalimat Anda sendiri.
 export const about = {
@@ -118,14 +68,14 @@ export const about = {
 export const skills: SkillGroup[] = [
   { title: "Frontend", items: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "Next.js"] },
   { title: "Backend", items: ["PHP", "Laravel", "MySQL", "Supabase"] },
-  { title: "Tools", items: ["Git", "GitHub", "Vercel", "VS Code"] },
+  { title: "Tools", items: ["Git", "GitHub", "Figma", "Vercel", "VS Code"] },
 ];
 
 // ---------- Experience ----------
 // TODO: ganti dengan pengalaman kerja dan pendidikan Anda.
 export const workExperience: TimelineEntry[] = [
   {
-    period: "Sep 2026 - Jan 2027",
+    period: "Sep 2026 - Present",
     title: "Web Developer Intern",
     organization: "PT. Baliyoni Saguna",
     description: "Responsible for developing company profile websites using Laravel, Tailwind CSS, and Alpine.js. Successfully delivered a full-featured website with a custom CMS, admin dashboard, and responsive design.",
@@ -140,7 +90,7 @@ export const workExperience: TimelineEntry[] = [
 
 export const education: TimelineEntry[] = [
   {
-    period: "2024 - present",
+    period: "2024 - Present",
     title: "Bachelor of Computer Science",
     organization: "INSTIKI",
     description: "Institut Bisnis dan Teknologi Indonesia, Denpasar. Studying software engineering fundamentals alongside the work above.",

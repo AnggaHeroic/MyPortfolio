@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { SkillGroup } from "@/data/portfolio";
+import type { SkillGroup } from "@/data/types";
 
 // Satu kartu keahlian: kartu putih polos tanpa garis tepi.
 export default function SkillCard({ group, index = 0 }: { group: SkillGroup; index?: number }) {
