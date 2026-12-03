@@ -29,20 +29,29 @@ CLAUDE.md       mengimpor @docs/structure.md
 - Server Component adalah default. Pakai `"use client"` hanya jika butuh interaksi.
 - Impor memakai alias `@/` (ke root project), bukan `../../`.
 - Warna dan tema hanya didefinisikan sebagai token di `globals.css`. Komponen tidak menulis kode hex.
-- Gambar ada di `public/images/`. Nama file huruf kecil dengan tanda hubung.
+- Gambar ada di `public/images/`. Nama file huruf kecil dengan tanda hubung. Jangan simpan aset bawaan template yang tidak terpakai di `public/`.
 - Komponen memakai PascalCase. File data dan util memakai camelCase.
-- Jangan simpan aset bawaan template yang tidak terpakai di `public/`.
 - Kunci rahasia hanya di `.env.local`, tidak pernah di-commit.
-- `docs/design/` berisi screenshot desain final sebagai acuan. Perbarui saat tampilan berubah.
+- Jangan memindahkan atau mengganti nama folder yang sudah ada saat mengerjakan fitur baru. Jika struktur perlu diubah, usulkan dulu dan tunggu persetujuan. Saat ragu menaruh file di mana, tanyakan, jangan membuat folder baru sembarangan.
+- Jika `components/ui/` berisi lebih dari 10 file, usulkan pengelompokan ke subfolder (misalnya `ui/work/`, `ui/about/`) atau pemindahan komponen yang hanya dipakai satu section ke dekat section itu. Usulkan dulu dan tunggu persetujuan.
+- Aturan yang sama berlaku untuk `data/`: jika satu file data melewati sekitar 200 baris, usulkan pemecahan per topik.
 
 ## Supabase (rancangan, belum dipakai untuk data)
 - `lib/` untuk akses eksternal dan utilitas. Supabase saat ini hanya tersambung.
 - Jika data proyek nanti dipindah ke Supabase, fungsi pengambilannya bernama `lib/getProjects.ts`. Pola yang sama untuk data lain: `getSkills.ts`, `getExperience.ts`.
 - Jika file Supabase bertambah (client dan server), kelompokkan ke `lib/supabase/`.
-- Saat pindah ke Supabase, `data/projects.ts` tetap dipakai untuk tipe dan data cadangan sampai migrasi selesai.
+- Selama migrasi, `data/projects.ts` tetap dipakai sebagai data cadangan sampai migrasi selesai.
 
-## Cara menambah
+## Menambah sesuatu
+Pola yang sudah ada:
 - Proyek baru: tambah satu objek di `data/projects.ts` dan gambarnya di `public/images/projects/`.
 - Section baru: buat file di `components/sections/`, lalu pasang di `page.tsx`.
-- Halaman baru: buat `app/<nama>/page.tsx`.
 - Warna atau tema baru: ubah token di `globals.css`.
+
+Fitur lain yang belum punya pola, ikuti urutan ini:
+1. Tampilan masuk ke `components/`: bagian halaman di `sections/`, bagian yang muncul di semua halaman di `layout/`, potongan kecil yang dipakai ulang di `ui/`. Jika satu fitur butuh banyak komponen, buat subfolder khusus (misalnya `components/sections/work/`).
+2. Konten dan teks masuk ke `data/`, dengan tipe baru di `data/types.ts`.
+3. Logika yang dipakai ulang masuk ke folder baru sesuai jenisnya, dibuat hanya saat dibutuhkan: `hooks/` untuk hook React, `lib/` untuk akses eksternal dan fungsi bantu (nama file kata kerja, misalnya `sendMessage.ts`).
+4. Kode server ada di `app/`: server action di `app/actions/`, endpoint di `app/api/<nama>/route.ts`. Halaman baru di `app/<nama>/page.tsx` atau `app/<nama>/[slug]/page.tsx`, dengan metadata SEO di halaman itu atau di `layout.tsx`. Jangan taruh kode server di komponen tampilan.
+5. Variabel environment baru ditambahkan ke `.env.local`, dan daftar namanya (tanpa nilai) ke `.env.example`.
+6. Setelah fitur selesai: perbarui `docs/structure.md` jika ada folder atau pola baru, dan perbarui `docs/design/` jika tampilan berubah.
