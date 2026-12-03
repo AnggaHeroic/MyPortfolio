@@ -12,25 +12,28 @@ export default function Hero() {
     >
       <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-7 px-8 pb-20 pt-16 text-center md:pb-28 md:pt-28">
         <div
-          className="rise relative max-w-full px-6 py-8 md:px-14 md:py-10"
+          className="hero-frame rise relative max-w-full px-6 py-8 md:px-14 md:py-10"
           style={{ "--i": 0 } as CSSProperties}
         >
-          <span
-            aria-hidden="true"
-            className="absolute left-0 top-0 size-6 border-l-2 border-t-2 border-fg"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute right-0 top-0 size-6 border-r-2 border-t-2 border-fg"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute bottom-0 left-0 size-6 border-b-2 border-l-2 border-fg"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute bottom-0 right-0 size-6 border-b-2 border-r-2 border-fg"
-          />
+          {/* Empat siku dibungkus satu lapisan agar bisa digerakkan bersama. */}
+          <div aria-hidden="true" className="focus-corners absolute inset-0">
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-0 size-6 border-l-2 border-t-2 border-fg"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute right-0 top-0 size-6 border-r-2 border-t-2 border-fg"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 left-0 size-6 border-b-2 border-l-2 border-fg"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 right-0 size-6 border-b-2 border-r-2 border-fg"
+            />
+          </div>
           <h1 className="max-w-[900px] font-heading text-[clamp(34px,4.6vw,60px)] font-extrabold leading-[1.1] tracking-[-0.035em]">
             <span className="block text-muted">
               {hero.title.muted}

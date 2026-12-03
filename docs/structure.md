@@ -9,7 +9,7 @@ app/
 components/
   layout/     Navbar, NavLinks, Footer, ThemeToggle, BackToTop
   sections/   Hero, Work, About, Experience, Contact
-  ui/         ProjectItem, SkillCard, SocialIcon, RotatingText, RevealObserver
+  ui/         ProjectItem, SkillCard, SocialIcon, RotatingText, RevealObserver, FooterEmail, BoxedName
 data/         site.ts, projects.ts (sumber konten saat ini), types.ts
 lib/          supabase.ts (client Supabase, baru tersambung, belum dipakai untuk data)
 public/

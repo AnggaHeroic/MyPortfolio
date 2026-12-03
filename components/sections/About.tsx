@@ -1,4 +1,6 @@
+import { Fragment } from "react";
 import Image from "next/image";
+import BoxedName from "@/components/ui/BoxedName";
 import SkillCard from "@/components/ui/SkillCard";
 import { about, profile, skills } from "@/data/site";
 
@@ -49,8 +51,14 @@ export default function About() {
           </figure>
 
           <div className="flex flex-col gap-5 min-[840px]:col-start-2 min-[840px]:row-start-2">
-            <p className="font-heading text-[22px] font-semibold leading-[1.5] text-fg">
-              {about.lead}
+            <p className="font-heading text-[22px] font-semibold leading-[1.5] text-fg [word-spacing:0.06em]">
+              {/* Nama di dalam kalimat pembuka diberi efek kotak. */}
+              {about.lead.split(profile.navName).map((part, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <BoxedName name={profile.navName} />}
+                  {part}
+                </Fragment>
+              ))}
             </p>
             {about.paragraphs.map((text) => (
               <p key={text} className="leading-[1.75] text-body">

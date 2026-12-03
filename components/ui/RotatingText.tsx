@@ -2,13 +2,15 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-const START_DELAY = 600; // jeda dari kotak kosong sebelum mengetik (ms)
+// Kotak kosong dulu sampai siku hero selesai mengunci (jeda 1 dtk + animasi 2 dtk, lihat
+// .focus-corners di globals.css), baru mengetik.
+const START_DELAY = 3000;
 const TYPE_DELAY = 75; // per huruf saat mengetik
 const HOLD_DELAY = 1800; // tahan frasa yang sudah lengkap
 const ERASE_DELAY = 40; // per huruf saat menghapus
 const GAP_DELAY = 300; // jeda saat kotak kosong, sebelum frasa berikutnya
 const CURSOR_HIDE_DELAY = 1500; // kursor hilang sekian ms setelah selesai
-const ROUNDS = 2; // frasa diputar dua kali, lalu berhenti di frasa akhir
+const ROUNDS = 1; // frasa diputar sekali, lalu berhenti di frasa akhir
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -32,6 +34,7 @@ export default function RotatingText({ phrases, final }: { phrases: string[]; fi
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false); // true saat mengetik atau menghapus (kursor tidak berkedip)
   const [showCursor, setShowCursor] = useState(true);
+  const [done, setDone] = useState(false); // true setelah frasa akhir selesai diketik
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -51,6 +54,7 @@ export default function RotatingText({ phrases, final }: { phrases: string[]; fi
         later(() => type(index, n + 1), TYPE_DELAY);
       } else if (index === sequence.length - 1) {
         setBusy(false);
+        setDone(true);
         later(() => setShowCursor(false), CURSOR_HIDE_DELAY);
       } else {
         setBusy(false);
@@ -81,7 +85,12 @@ export default function RotatingText({ phrases, final }: { phrases: string[]; fi
   return (
     <>
       <span className="sr-only">{final}</span>
-      <span aria-hidden="true" className="inline-block min-h-[1.1em] whitespace-pre align-top">
+      {/* data-done memicu siku penutup hero (focus-confirm di globals.css). */}
+      <span
+        aria-hidden="true"
+        data-done={done || undefined}
+        className="inline-block min-h-[1.1em] whitespace-pre align-top"
+      >
         {shown}
         {cursorVisible && (
           <span

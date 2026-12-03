@@ -43,7 +43,7 @@ export const hero = {
     muted: "Always learning, designing,",
     main: "and building projects",
     highlight: "for the web.",
-    // Frasa yang diketik bergantian di kotak baris ketiga (diputar dua kali), lalu berhenti di "highlight".
+    // Frasa yang diketik bergantian di kotak baris ketiga (diputar sekali), lalu berhenti di "highlight".
     rotating: ["for the web.", "for people.", "step by step."],
   },
   // TODO: sesuaikan kalimatnya.

@@ -192,6 +192,151 @@ html.theme-ready {
   }
 }
 
+/* Sapuan ganti tema: tampilan baru terbuka dalam lima kolom di atas tampilan lama. Kolom tengah
+   bergerak lebih dulu, lalu menyusul ke tepi. Ke gelap turun dari atas, ke terang naik dari bawah.
+   Warna tidak ikut dipudarkan selama menyapu, agar batas sapuannya tegas. */
+/* Tinggi kolom: tengah, antara, dan tepi. */
+@property --wipe-mid {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --wipe-near {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --wipe-edge {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+html.theme-ready.theme-wipe {
+  transition: none;
+}
+html.theme-wipe::view-transition-old(root),
+html.theme-wipe::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-wipe::view-transition-new(root) {
+  animation:
+    theme-wipe-mid 500ms cubic-bezier(0.7, 0, 0.2, 1) both,
+    theme-wipe-near 500ms cubic-bezier(0.7, 0, 0.2, 1) 90ms both,
+    theme-wipe-edge 500ms cubic-bezier(0.7, 0, 0.2, 1) 180ms both;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% var(--wipe-edge),
+    80% var(--wipe-edge),
+    80% var(--wipe-near),
+    60% var(--wipe-near),
+    60% var(--wipe-mid),
+    40% var(--wipe-mid),
+    40% var(--wipe-near),
+    20% var(--wipe-near),
+    20% var(--wipe-edge),
+    0 var(--wipe-edge)
+  );
+}
+/* data-theme sudah berisi tema tujuan saat sapuan berjalan. */
+html.theme-wipe[data-theme="light"]::view-transition-new(root) {
+  clip-path: polygon(
+    0 100%,
+    100% 100%,
+    100% calc(100% - var(--wipe-edge)),
+    80% calc(100% - var(--wipe-edge)),
+    80% calc(100% - var(--wipe-near)),
+    60% calc(100% - var(--wipe-near)),
+    60% calc(100% - var(--wipe-mid)),
+    40% calc(100% - var(--wipe-mid)),
+    40% calc(100% - var(--wipe-near)),
+    20% calc(100% - var(--wipe-near)),
+    20% calc(100% - var(--wipe-edge)),
+    0 calc(100% - var(--wipe-edge))
+  );
+}
+@keyframes theme-wipe-mid {
+  to {
+    --wipe-mid: 100%;
+  }
+}
+@keyframes theme-wipe-near {
+  to {
+    --wipe-near: 100%;
+  }
+}
+@keyframes theme-wipe-edge {
+  to {
+    --wipe-edge: 100%;
+  }
+}
+
+/* Siku hero "mengunci fokus" sekali, 1 detik setelah halaman dibuka, seperti kamera: membuka (0,3 dtk),
+   menahan (0,4 dtk), mencari naik turun (0,8 dtk), lalu menyentak mengunci (0,3 dtk) dan diam.
+   Ketikan baris ketiga baru mulai setelahnya (START_DELAY di RotatingText.tsx). */
+.focus-corners {
+  animation: focus-lock 2s linear 1s;
+}
+/* Penutup: saat frasa akhir selesai diketik, siku merapat cepat (0,2 dtk), menahan (0,6 dtk),
+   lalu kembali pelan (0,3 dtk). */
+.hero-frame:has([data-done]) .focus-corners {
+  animation: focus-confirm 1100ms linear;
+}
+@keyframes focus-confirm {
+  0% {
+    inset: 0;
+    animation-timing-function: cubic-bezier(0.7, 0, 1, 0.5);
+  }
+  18%,
+  73% {
+    inset: 10px;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    inset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-corners {
+    animation: none;
+  }
+}
+@keyframes focus-lock {
+  0% {
+    inset: 0;
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  15%,
+  35% {
+    inset: -16px;
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  48% {
+    translate: 0 -10px;
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  62% {
+    translate: 0 8px;
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+  75% {
+    inset: -16px;
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.7, 0, 1, 0.5);
+  }
+  82% {
+    inset: 8px;
+  }
+  90%,
+  100% {
+    inset: 0;
+    translate: 0 0;
+  }
+}
+
 /* Ikon tombol tema: dua ikon ditumpuk. Ikon keluar berputar 90deg, mengecil, dan memudar; ikon
    masuk datang dari -90deg. Hanya transform dan opacity yang beranimasi. */
 .theme-icon {
@@ -373,6 +518,13 @@ a[aria-current="location"] .hover-line::after {
 .back-top:focus-visible::after {
   inset: 6px;
 }
+/* Saat muncul, keempat siku datang dari luar lalu merapat membentuk persegi. */
+.back-top::after {
+  transition: inset 500ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.back-top[aria-hidden="true"]::after {
+  inset: 1px;
+}
 /* Setelah diklik dengan mouse, siku tidak tertinggal hanya karena tombol masih fokus. */
 button.corners-hover:focus:not(:focus-visible):not(:hover)::after {
   opacity: 0;
@@ -393,6 +545,7 @@ button.corners-hover:focus:not(:focus-visible):not(:hover)::after {
 @media (prefers-reduced-motion: reduce) {
   .corners-hover::after,
   .corners-sm::after,
+  .back-top::after,
   .shot {
     transition: none;
   }
