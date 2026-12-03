@@ -84,7 +84,7 @@ export const workExperience: TimelineEntry[] = [
     period: "Dec 2022 - Apr 2023",
     title: "IT Support Intern",
     organization: "Giga Bali Komputer",
-    description: "Executed on-site troubleshooting, data backups, and hardware installations for local businesses and restaurants, resolving technical issues promptly to prevent service disruptions.",
+    description: "Executed on-site troubleshooting, data backups, and hardware installations for client businesses and restaurants, resolving technical issues promptly to prevent service disruptions.",
   },
 ];
 
@@ -93,7 +93,13 @@ export const education: TimelineEntry[] = [
     period: "2024 - Present",
     title: "Bachelor of Computer Science",
     organization: "INSTIKI",
-    description: "Institut Bisnis dan Teknologi Indonesia, Denpasar. Studying software engineering fundamentals alongside the work above.",
+    description: "Institut Bisnis dan Teknologi Indonesia, Denpasar. Studying software engineering fundamentals and applying them to practical projects.",
+  },
+  {
+    period: "2021 - 2024",
+    title: "Computer and Network Engineering",
+    organization: "SMK Rekayasa Denpasar",
+    description: "Vocational high school focused mainly on computer networking and hardware, with an introduction to web and design basics in the first year.",
   },
 ];
 
