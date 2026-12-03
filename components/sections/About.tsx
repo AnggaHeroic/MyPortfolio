@@ -14,8 +14,15 @@ export default function About() {
           About
         </h2>
 
-        <div className="mt-10 flex flex-wrap items-start gap-x-14 gap-y-12">
-          <figure className="order-2 max-w-[400px] flex-[1_1_280px] min-[840px]:order-1">
+        {/* Ponsel: judul, foto, deskripsi (urutan sumber). Mulai 840px: foto di kiri, judul dan
+            deskripsi di kanan. */}
+        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-x-14 gap-y-10 min-[840px]:grid-cols-[clamp(280px,calc(100%-496px),400px)_minmax(0,1fr)] min-[840px]:grid-rows-[auto_1fr_auto] min-[840px]:gap-y-5">
+          <p className="font-heading text-[clamp(26px,7vw,52px)] [overflow-wrap:anywhere] font-extrabold leading-[1.1] tracking-[-0.035em] text-fg min-[840px]:col-start-2 min-[840px]:row-start-1">
+            {about.headline.main}
+            <span className="block text-muted">{about.headline.muted}</span>
+          </p>
+
+          <figure className="w-full max-w-[400px] min-[840px]:col-start-1 min-[840px]:row-span-2 min-[840px]:row-start-1">
             <div className="corners relative">
               <div className="relative aspect-[5/6] overflow-hidden rounded-xs bg-placeholder">
                 {profile.photo ? (
@@ -41,11 +48,7 @@ export default function About() {
             </figcaption>
           </figure>
 
-          <div className="order-1 flex flex-[1_1_440px] flex-col gap-5 min-[840px]:order-2">
-            <p className="font-heading text-[clamp(26px,7vw,52px)] [overflow-wrap:anywhere] font-extrabold leading-[1.1] tracking-[-0.035em] text-fg">
-              {about.headline.main}
-              <span className="block text-muted">{about.headline.muted}</span>
-            </p>
+          <div className="flex flex-col gap-5 min-[840px]:col-start-2 min-[840px]:row-start-2">
             <p className="font-heading text-[22px] font-semibold leading-[1.5] text-fg">
               {about.lead}
             </p>
@@ -56,7 +59,7 @@ export default function About() {
             ))}
           </div>
 
-          <div className="order-3 mt-4 basis-full md:mt-8">
+          <div className="mt-6 md:mt-10 min-[840px]:col-span-2 min-[840px]:row-start-3 min-[840px]:mt-[60px]">
             <h2
               data-reveal="line"
               suppressHydrationWarning

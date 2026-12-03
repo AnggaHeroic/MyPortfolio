@@ -53,7 +53,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
             ? "Switch to light mode"
             : "Switch to dark mode"
       }
-      className={`inline-flex size-9 md:size-11 cursor-pointer items-center justify-center rounded-full bg-transparent text-fg transition-transform duration-150 hover:bg-bg-alt active:scale-[0.94] ${className}`}
+      className={`inline-flex size-9 md:size-11 cursor-pointer items-center justify-center corners corners-sm corners-hover bg-transparent text-fg transition-transform duration-150 active:scale-[0.94] ${className}`}
     >
       {theme !== null && (
         <>

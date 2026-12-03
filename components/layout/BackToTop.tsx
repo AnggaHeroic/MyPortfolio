@@ -31,7 +31,7 @@ export default function BackToTop() {
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       onClick={() => setDismissed(true)}
-      className={`fixed bottom-6 right-6 z-50 inline-flex size-12 items-center justify-center rounded-full border border-line bg-fg text-on-fg shadow-lg transition-[transform,opacity] duration-300 hover:opacity-85 ${
+      className={`fixed bottom-6 right-6 z-50 inline-flex size-12 items-center justify-center corners corners-sm corners-tight back-top text-white mix-blend-difference transition-[transform,opacity] duration-300 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

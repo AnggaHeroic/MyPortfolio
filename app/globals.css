@@ -345,6 +345,38 @@ a[aria-current="location"] .hover-line::after {
 .corners-hover:focus-within::after {
   opacity: 1;
 }
+/* Siku versi mungil untuk tombol (back to top dan toggle tema). */
+.corners-sm::after {
+  inset: 4px;
+  background-size:
+    7px 2px, 2px 7px, 7px 2px, 2px 7px,
+    7px 2px, 2px 7px, 7px 2px, 2px 7px;
+  transition:
+    opacity 300ms ease,
+    inset 200ms ease;
+}
+/* Siku merapat ke dalam saat di-hover. */
+.corners-tight:hover::after,
+.corners-tight:focus-visible::after {
+  inset: 7px;
+}
+/* Back to top: siku selebar 42px (area klik tetap 48px) dan tanpa latar. Warnanya putih dengan mix-blend-difference,
+   jadi otomatis terlihat hitam di atas latar terang dan putih di atas latar gelap. */
+.back-top::after {
+  --c: linear-gradient(#fff, #fff);
+  inset: 3px;
+  background-size:
+    9px 2px, 2px 9px, 9px 2px, 2px 9px,
+    9px 2px, 2px 9px, 9px 2px, 2px 9px;
+}
+.back-top:hover::after,
+.back-top:focus-visible::after {
+  inset: 6px;
+}
+/* Setelah diklik dengan mouse, siku tidak tertinggal hanya karena tombol masih fokus. */
+button.corners-hover:focus:not(:focus-visible):not(:hover)::after {
+  opacity: 0;
+}
 /* Screenshot proyek abu-abu, berwarna saat kartu di-hover. Hanya di perangkat ber-mouse. */
 @media (hover: hover) {
   .shot {
@@ -360,6 +392,7 @@ a[aria-current="location"] .hover-line::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .corners-hover::after,
+  .corners-sm::after,
   .shot {
     transition: none;
   }

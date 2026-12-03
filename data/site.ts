@@ -61,6 +61,7 @@ export const about = {
   lead: `I'm ${profile.navName}, a student and web developer from Bali who enjoys turning ideas into useful products for the web.`,
   paragraphs: [
     "I like websites that are clear and straightforward. When I start a project, I first try to understand who will use it and what they need to get done, then shape the layout and features around that.",
+    "My background is in computer networking and hardware, where I got used to tracing a problem step by step until it works. I bring that same habit to building for the web.",
     "I'm currently deepening my skills in Next.js, Supabase, and Vercel, alongside my experience with Laravel. I enjoy learning by building real projects and improving them step by step.",
   ],
 };
