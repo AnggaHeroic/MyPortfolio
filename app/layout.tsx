@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import BackToTop from "@/components/BackToTop";
-import RevealObserver from "@/components/RevealObserver";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import BackToTop from "@/components/layout/BackToTop";
+import RevealObserver from "@/components/ui/RevealObserver";
 import { siteMeta } from "@/data/site";
 import "./globals.css";
 

@@ -2,7 +2,7 @@
 // File ini disiapkan untuk nanti, saat CMS dan database Supabase sudah jadi.
 //
 // Cara mengaktifkan kembali:
-//  1. Di components/Work.tsx, panggil getProjects() (bungkus dengan <Suspense> dan
+//  1. Di components/sections/Work.tsx, panggil getProjects() (bungkus dengan <Suspense> dan
 //     await connection() dari "next/server", karena data diambil saat halaman dibuka).
 //  2. Gunakan hasilnya sebagai pengganti `projects` dari folder data/.
 import { supabase } from "@/lib/supabase";

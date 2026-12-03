@@ -1,4 +1,4 @@
-import ProjectItem from "@/components/ProjectItem";
+import ProjectItem from "@/components/ui/ProjectItem";
 import { projects } from "@/data/projects";
 
 // Daftar proyek dibaca dari folder data/.

@@ -1,5 +1,5 @@
 import { footer, profile, socials } from "@/data/site";
-import SocialIcon from "./SocialIcon";
+import SocialIcon from "@/components/ui/SocialIcon";
 
 export default function Footer() {
   return (

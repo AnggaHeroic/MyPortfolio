@@ -1,6 +1,6 @@
 import { navLinks, profile } from "@/data/site";
-import NavLinks from "./NavLinks";
-import ThemeToggle from "./ThemeToggle";
+import NavLinks from "@/components/layout/NavLinks";
+import ThemeToggle from "@/components/layout/ThemeToggle";
 
 // Navbar sticky. Di layar lebar: nama di kiri, menu tepat di tengah (grid 1fr auto 1fr).
 // Di HP: nama dan menu tersusun dua baris, rata tengah.

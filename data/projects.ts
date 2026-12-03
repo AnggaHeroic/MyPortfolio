@@ -7,7 +7,7 @@ import type { Project } from "./types";
 //   image -> file di public/images/projects/, misalnya "/images/projects/proyek-satu.png"
 //
 // Sementara ini proyek ditulis manual di sini. Nanti, saat CMS dan Supabase siap,
-// daftar ini diganti dengan hasil getProjects() dari lib/projects.ts (sudah disiapkan).
+// daftar ini diganti dengan hasil getProjects() dari lib/getProjects.ts (sudah disiapkan).
 export const projects: Project[] = [
   {
     category: "Fullstack",
