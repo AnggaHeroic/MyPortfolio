@@ -33,12 +33,12 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
   function toggle() {
     const root = document.documentElement;
     const next: Theme = root.dataset.theme === "dark" ? "light" : "dark";
-    // Mulai sekarang ikon (dan, tanpa sapuan, warna) dianimasikan: lihat theme-ready di globals.css.
+    // Mulai sekarang ikon (dan, tanpa sapuan, warna) dianimasikan: lihat globals.css dan styles/theme.css.
     root.classList.add("theme-ready");
     const apply = () => {
       root.dataset.theme = next;
     };
-    // Tema baru menyapu layar (View Transitions; arahnya diatur di globals.css). Browser yang belum mendukung, atau
+    // Tema baru menyapu layar (View Transitions; arahnya diatur di styles/theme.css). Browser yang belum mendukung, atau
     // pengguna dengan reduce motion, mendapat peralihan warna biasa.
     if (
       typeof document.startViewTransition !== "function" ||

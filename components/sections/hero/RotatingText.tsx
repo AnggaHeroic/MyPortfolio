@@ -2,9 +2,9 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-// Kotak kosong dulu sampai siku hero selesai mengunci (jeda 1 dtk + animasi 2 dtk, lihat
-// .focus-corners di globals.css), baru mengetik.
-const START_DELAY = 3000;
+// Kotak kosong dulu sampai siku hero selesai mengunci (grid 1,1 dtk + siku 2 dtk, lihat
+// .focus-corners di styles/hero.css), baru mengetik.
+const START_DELAY = 3100;
 const TYPE_DELAY = 75; // per huruf saat mengetik
 const HOLD_DELAY = 1800; // tahan frasa yang sudah lengkap
 const ERASE_DELAY = 40; // per huruf saat menghapus
@@ -85,7 +85,7 @@ export default function RotatingText({ phrases, final }: { phrases: string[]; fi
   return (
     <>
       <span className="sr-only">{final}</span>
-      {/* data-done memicu siku penutup hero (focus-confirm di globals.css). */}
+      {/* data-done memicu siku penutup hero (focus-confirm di styles/hero.css). */}
       <span
         aria-hidden="true"
         data-done={done || undefined}

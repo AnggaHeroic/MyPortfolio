@@ -6,6 +6,8 @@ import BackToTop from "@/components/layout/BackToTop";
 import RevealObserver from "@/components/ui/RevealObserver";
 import { siteMeta } from "@/data/site";
 import "./globals.css";
+import "./styles/theme.css";
+import "./styles/hero.css";
 
 // Satu font untuk seluruh website: Montserrat. Hanya bobot yang dipakai yang dimuat.
 const montserrat = Montserrat({

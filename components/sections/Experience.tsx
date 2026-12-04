@@ -39,7 +39,13 @@ function Block({
                 <h3 className="font-heading text-xl font-bold text-fg">
                   {entry.organization}
                 </h3>
-                <p className="mt-1 text-sm text-muted">{entry.period}</p>
+                <p className="mt-1 flex items-center gap-2 text-sm text-muted">
+                  {/* Titik persegi: penanda entri yang masih berjalan. */}
+                  {entry.period.endsWith("Present") && (
+                    <span aria-hidden="true" className="size-2 bg-fg" />
+                  )}
+                  {entry.period}
+                </p>
               </div>
               <div>
                 <p className="font-semibold text-fg">{entry.title}</p>

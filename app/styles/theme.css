@@ -1,0 +1,123 @@
+/* Animasi ganti tema: sapuan layar dan ikon tombol. Warna tetap di globals.css. */
+
+/* Sapuan ganti tema: tampilan baru terbuka dalam lima kolom di atas tampilan lama. Kolom tengah
+   bergerak lebih dulu, lalu menyusul ke tepi. Ke gelap turun dari atas, ke terang naik dari bawah.
+   Warna tidak ikut dipudarkan selama menyapu, agar batas sapuannya tegas. */
+/* Tinggi kolom: tengah, antara, dan tepi. */
+@property --wipe-mid {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --wipe-near {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --wipe-edge {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+html.theme-ready.theme-wipe {
+  transition: none;
+}
+html.theme-wipe::view-transition-old(root),
+html.theme-wipe::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-wipe::view-transition-new(root) {
+  animation:
+    theme-wipe-mid 500ms cubic-bezier(0.7, 0, 0.2, 1) both,
+    theme-wipe-near 500ms cubic-bezier(0.7, 0, 0.2, 1) 90ms both,
+    theme-wipe-edge 500ms cubic-bezier(0.7, 0, 0.2, 1) 180ms both;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% var(--wipe-edge),
+    80% var(--wipe-edge),
+    80% var(--wipe-near),
+    60% var(--wipe-near),
+    60% var(--wipe-mid),
+    40% var(--wipe-mid),
+    40% var(--wipe-near),
+    20% var(--wipe-near),
+    20% var(--wipe-edge),
+    0 var(--wipe-edge)
+  );
+}
+/* data-theme sudah berisi tema tujuan saat sapuan berjalan. */
+html.theme-wipe[data-theme="light"]::view-transition-new(root) {
+  clip-path: polygon(
+    0 100%,
+    100% 100%,
+    100% calc(100% - var(--wipe-edge)),
+    80% calc(100% - var(--wipe-edge)),
+    80% calc(100% - var(--wipe-near)),
+    60% calc(100% - var(--wipe-near)),
+    60% calc(100% - var(--wipe-mid)),
+    40% calc(100% - var(--wipe-mid)),
+    40% calc(100% - var(--wipe-near)),
+    20% calc(100% - var(--wipe-near)),
+    20% calc(100% - var(--wipe-edge)),
+    0 calc(100% - var(--wipe-edge))
+  );
+}
+@keyframes theme-wipe-mid {
+  to {
+    --wipe-mid: 100%;
+  }
+}
+@keyframes theme-wipe-near {
+  to {
+    --wipe-near: 100%;
+  }
+}
+@keyframes theme-wipe-edge {
+  to {
+    --wipe-edge: 100%;
+  }
+}
+
+/* Ikon tombol tema: dua ikon ditumpuk. Ikon keluar berputar 90deg, mengecil, dan memudar; ikon
+   masuk datang dari -90deg. Hanya transform dan opacity yang beranimasi. */
+.theme-icon {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  transition:
+    transform 400ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 400ms ease;
+}
+.theme-icon[data-state="out"] {
+  transform: rotate(90deg) scale(0.5);
+  opacity: 0;
+}
+.theme-icon[data-state="in"] {
+  transform: none;
+  opacity: 1;
+}
+html.theme-ready .theme-icon[data-state="in"] {
+  animation:
+    theme-icon-turn 400ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    theme-icon-fade 400ms ease;
+}
+@keyframes theme-icon-turn {
+  from {
+    transform: rotate(-90deg) scale(0.5);
+  }
+}
+@keyframes theme-icon-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon {
+    transition: none;
+  }
+  html.theme-ready .theme-icon[data-state="in"] {
+    animation: none;
+  }
+}

@@ -6,10 +6,12 @@ Aturan penataan folder untuk project portofolio Next.js (App Router, tanpa folde
 ```
 app/
   favicon.ico, globals.css, layout.tsx, page.tsx
+  styles/     theme.css, hero.css (CSS animasi; diimpor di layout.tsx setelah globals.css)
 components/
   layout/     Navbar, NavLinks, Footer, ThemeToggle, BackToTop
   sections/   Hero, Work, About, Experience, Contact
-  ui/         ProjectItem, SkillCard, SocialIcon, RotatingText, RevealObserver, FooterEmail, BoxedName
+    hero/     HeroGridDraw, HeroSpotlight, HeroGridBulge, RotatingText (hanya dipakai Hero)
+  ui/         ProjectItem, SkillCard, SocialIcon, RevealObserver, FooterEmail, BoxedName
 data/         site.ts, projects.ts (sumber konten saat ini), types.ts
 lib/          supabase.ts (client Supabase, baru tersambung, belum dipakai untuk data)
 public/
@@ -29,6 +31,7 @@ CLAUDE.md       mengimpor @docs/structure.md
 - Server Component adalah default. Pakai `"use client"` hanya jika butuh interaksi.
 - Impor memakai alias `@/` (ke root project), bukan `../../`.
 - Warna dan tema hanya didefinisikan sebagai token di `globals.css`. Komponen tidak menulis kode hex.
+- CSS animasi yang panjang dikelompokkan di `app/styles/` per topik; `globals.css` memegang token dan gaya dasar.
 - Gambar ada di `public/images/`. Nama file huruf kecil dengan tanda hubung. Jangan simpan aset bawaan template yang tidak terpakai di `public/`.
 - Komponen memakai PascalCase. File data dan util memakai camelCase.
 - Kunci rahasia hanya di `.env.local`, tidak pernah di-commit.

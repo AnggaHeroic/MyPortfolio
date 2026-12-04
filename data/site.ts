@@ -79,7 +79,7 @@ export const workExperience: TimelineEntry[] = [
     period: "Sep 2026 - Present",
     title: "Web Developer Intern",
     organization: "PT. Baliyoni Saguna",
-    description: "Responsible for developing company profile websites using Laravel, Tailwind CSS, and Alpine.js. Successfully delivered a full-featured website with a custom CMS, admin dashboard, and responsive design.",
+    description: "Responsible for developing company profile websites using Laravel, Tailwind CSS, and Alpine.js. Built a full-featured website prototype with a custom CMS, admin dashboard, and responsive design.",
   },
   {
     period: "Dec 2022 - Apr 2023",
