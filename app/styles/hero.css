@@ -106,7 +106,8 @@
 [data-theme="light"] .grid-spot {
   display: none;
 }
-.grid-bulge {
+.grid-bulge,
+.grid-wave {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -117,10 +118,13 @@
   mask-image: radial-gradient(ellipse 70% 75% at 50% 50%, #000 20%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 50%, #000 20%, transparent 100%);
 }
-.hero-grid[data-bulge] .grid-bulge {
+/* Gelombang saat ganti tema (HeroGridWave.tsx): canvas yang sama gayanya. */
+.hero-grid[data-bulge] .grid-bulge,
+.hero-grid[data-wave] .grid-wave {
   visibility: visible;
 }
-.hero-grid[data-bulge]::before {
+.hero-grid[data-bulge]::before,
+.hero-grid[data-wave]::before {
   visibility: hidden;
 }
 

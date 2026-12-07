@@ -10,7 +10,7 @@ app/
 components/
   layout/     Navbar, NavLinks, Footer, ThemeToggle, BackToTop
   sections/   Hero, Work, About, Experience, Contact
-    hero/     HeroGridDraw, HeroSpotlight, HeroGridBulge, RotatingText (hanya dipakai Hero)
+    hero/     HeroGridDraw, HeroSpotlight, HeroGridBulge, HeroGridWave, RotatingText (hanya dipakai Hero)
   ui/         ProjectItem, SkillCard, SocialIcon, RevealObserver, FooterEmail, BoxedName
 data/         site.ts, projects.ts (sumber konten saat ini), types.ts
 lib/          supabase.ts (client Supabase, baru tersambung, belum dipakai untuk data)

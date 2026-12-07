@@ -48,7 +48,12 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     } else {
       root.classList.add("theme-wipe");
       const id = ++latestWipe;
-      document.startViewTransition(apply).finished.finally(() => {
+      const transition = document.startViewTransition(apply);
+      // Saat sapuan mulai berjalan, beri tahu hero (HeroGridWave) agar gelombang grid seirama.
+      transition.ready
+        .then(() => window.dispatchEvent(new CustomEvent("theme-wipe", { detail: next })))
+        .catch(() => {});
+      transition.finished.finally(() => {
         // Jika tombol ditekan lagi saat menyapu, biarkan sapuan terakhir yang membersihkan.
         if (id === latestWipe) root.classList.remove("theme-wipe");
       });

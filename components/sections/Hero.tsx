@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { hero } from "@/data/site";
 import HeroGridBulge from "@/components/sections/hero/HeroGridBulge";
 import HeroGridDraw from "@/components/sections/hero/HeroGridDraw";
+import HeroGridWave from "@/components/sections/hero/HeroGridWave";
 import HeroSpotlight from "@/components/sections/hero/HeroSpotlight";
 import RotatingText from "@/components/sections/hero/RotatingText";
 
@@ -16,6 +17,7 @@ export default function Hero() {
       <HeroGridDraw />
       <HeroSpotlight />
       <HeroGridBulge />
+      <HeroGridWave />
       <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-7 px-8 pb-20 pt-16 text-center md:pb-28 md:pt-28">
         <div
           className="hero-frame rise relative max-w-full px-6 py-8 md:px-14 md:py-10"

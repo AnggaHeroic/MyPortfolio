@@ -430,6 +430,25 @@ button.corners-hover:focus:not(:focus-visible):not(:hover)::after {
   background: var(--bg-alt);
 }
 
+/* Layar sentuh tidak punya hover, jadi tekanan jari yang memberi umpan balik: tombol sedikit
+   mengecil dan siku tombol tema muncul. Back to top dibiarkan seperti di desktop. */
+@media (hover: none) {
+  .btn {
+    transition: transform 120ms ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  button.corners-hover:active::after {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
+
 /* Label teknologi. */
 .chip {
   font-size: 13px;
