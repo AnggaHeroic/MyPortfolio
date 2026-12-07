@@ -28,12 +28,21 @@ function ease(u: number) {
   return at((low + high) / 2, y1, y2);
 }
 
+// Warna padat hasil mencampur tint transparan (alpha) di atas warna latar. Dipakai untuk sisi balok
+// supaya tidak tembus: garis dan bayangan balok tetangga di belakangnya tidak ikut terlihat.
+function solid(background: string, tint: number[], alpha: number) {
+  let hex = background.trim().replace("#", "");
+  if (hex.length === 3) hex = [...hex].map((c) => c + c).join("");
+  const base = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  if (base.some(Number.isNaN)) return `rgba(${tint.join(", ")}, ${alpha})`;
+  return `rgb(${base.map((c, i) => Math.round(c + (tint[i] - c) * alpha)).join(", ")})`;
+}
+
 // Saat tema diganti, petak grid terangkat menjadi balok di belakang tepi gelombang, lalu kembali
 // datar. Gelombang mulai bersamaan dengan tirai, seirama (waktu dan kolom yang sama), dan menempuh
 // seluruh tinggi hero: ke gelap turun dari atas hero, ke terang naik dari bawah hero. Sinyal
-// mulainya dari ThemeToggle
-// ("theme-wipe"). Selama aktif, seluruh grid digambar di canvas dan grid CSS disembunyikan
-// (data-wave). Reduce motion tidak pernah memulai sapuan, jadi tidak ada gelombang.
+// mulainya ("theme-wipe") dari ThemeToggle. Selama aktif, seluruh grid digambar di canvas dan grid
+// CSS disembunyikan (data-wave). Reduce motion tidak pernah memulai sapuan, jadi tidak ada gelombang.
 export default function HeroGridWave() {
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -82,7 +91,7 @@ export default function HeroGridWave() {
       const viewW = window.innerWidth;
       const left = (((width - CELL) / 2) % CELL) + 0.5;
       // Sisi balok: gelap di tema terang, terang di tema gelap.
-      const tint = toDark ? "255, 255, 255" : "0, 0, 0";
+      const tint = toDark ? [255, 255, 255] : [0, 0, 0];
       const fade = elapsed > END_MS ? Math.max(0, 1 - (elapsed - END_MS) / FADE_MS) : 1;
 
       // Grid datar.
@@ -121,8 +130,9 @@ export default function HeroGridWave() {
         }
       }
 
-      // Balok yang lebih rendah digambar dulu, yang lebih tinggi menutupinya.
-      cells.sort((first, second) => first.k - second.k);
+      // Balok terjauh dari tengah hero digambar dulu: tutup balok yang lebih dekat ke tengah ada di
+      // depan dinding balok luarnya, jadi harus menutupinya (bukan sebaliknya).
+      cells.sort((first, second) => second.dx ** 2 + second.dy ** 2 - (first.dx ** 2 + first.dy ** 2));
       for (const { x, y, k, dx, dy } of cells) {
         const h = LIFT * k;
         const gap = GAP * k;
@@ -138,8 +148,8 @@ export default function HeroGridWave() {
         const tr = r + ox + k;
         const tb = b + oy + k;
 
-        const level = `rgba(${tint}, ${(toDark ? 0.28 : 0.55) * k})`;
-        const upright = `rgba(${tint}, ${(toDark ? 0.16 : 0.36) * k})`;
+        const level = solid(background, tint, 0.28 * k);
+        const upright = solid(background, tint, 0.16 * k);
         if (oy < 0) face(level, [[l, b], [r, b], [tr, tb], [tl, tb]]);
         else face(level, [[l, u], [r, u], [tr, tu], [tl, tu]]);
         if (ox < 0) face(upright, [[r, u], [r, b], [tr, tb], [tr, tu]]);
@@ -148,7 +158,7 @@ export default function HeroGridWave() {
         face(background, [[tl, tu], [tr, tu], [tr, tb], [tl, tb]]);
         ctx.strokeStyle = line;
         ctx.strokeRect(tl, tu, tr - tl, tb - tu);
-        ctx.strokeStyle = `rgba(${tint}, ${(toDark ? 0.5 : 0.6) * k})`;
+        ctx.strokeStyle = `rgba(${tint.join(", ")}, ${0.5 * k})`;
         ctx.strokeRect(tl, tu, tr - tl, tb - tu);
       }
       return elapsed < END_MS + FADE_MS;
